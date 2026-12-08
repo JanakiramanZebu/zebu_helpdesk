@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+4
+version: 1.0.0+6
 
 environment:
   sdk: ^3.10.7
@@ -85,7 +85,10 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 
 # Launcher-icon generation. Full-bleed art for iOS/legacy Android; a separate
-# gradient background + ticket foreground drive the Android 8+ adaptive icon.
+# flat Zebu-blue (#0037B7) background + white ticket foreground drive the Android 8+
+# adaptive icon; the monochrome layer feeds Android 13+ themed icons.
+# The foreground art is already scaled into the 72dp visible window of the
+# 108dp adaptive canvas, so no extra inset is applied.
 flutter_launcher_icons:
   android: true
   ios: true
@@ -93,6 +96,8 @@ flutter_launcher_icons:
   image_path: "assets/icon/app_icon.png"
   adaptive_icon_background: "assets/icon/app_icon_background.png"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: "assets/icon/app_icon_monochrome.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

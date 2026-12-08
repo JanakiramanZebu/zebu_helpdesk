@@ -3,7 +3,7 @@
     <!-- Android 13+ runtime permission for showing notifications (FCM/local). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
-        android:label="Zebu Helpdesk"
+        android:label="Zebu Desk"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

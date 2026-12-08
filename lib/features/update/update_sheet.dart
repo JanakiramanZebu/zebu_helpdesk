@@ -25,7 +25,7 @@ class UpdateSheet extends StatelessWidget {
       canPop: !info.force,
       child: AppSheet(
         title: info.force ? 'Update required' : 'Update available',
-        subtitle: 'Zebu Helpdesk ${info.version} is ready to install.',
+        subtitle: 'Zebu Desk ${info.version} is ready to install.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

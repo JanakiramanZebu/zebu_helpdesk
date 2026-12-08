@@ -65,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: 26),
               AppText.custmText(
                 context,
-                'Zebu Helpdesk',
+                'Zebu Desk',
                 fs: 24,
                 fw: 2,
                 letterSpacing: -0.4,
@@ -89,8 +89,8 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 
-  /// Frosted rounded-square badge holding the brand mark, with a breathing
-  /// cyan bloom behind it so it feels lit from within.
+  /// The app icon, with a breathing cyan bloom behind it so it feels lit from
+  /// within.
   Widget _logoBadge(BuildContext context) {
     return AnimatedBuilder(
       animation: _pulse,
@@ -118,17 +118,7 @@ class _SplashScreenState extends State<SplashScreen>
           ],
         );
       },
-      child: Container(
-        width: 96,
-        height: 96,
-        decoration: BoxDecoration(
-          color: Glass.surfaceFill(context),
-          borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: Glass.border(context, 0.16)),
-        ),
-        alignment: Alignment.center,
-        child: SvgPicture.asset(Assets.brandLogo, width: 52, height: 52),
-      ),
+      child: SvgPicture.string(Assets.appIconSvg, width: 96, height: 96),
     );
   }
 }
