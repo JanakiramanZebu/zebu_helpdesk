@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What AppUpdateFileProvider may hand to the installer: the updater's
+     download folder (lib/core/update/app_update_repository.dart), nothing else. -->
+<paths>
+    <cache-path name="app_update" path="app_update/" />
+</paths>

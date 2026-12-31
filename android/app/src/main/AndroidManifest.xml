@@ -2,8 +2,11 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Android 13+ runtime permission for showing notifications (FCM/local). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- In-app updates: hand a downloaded, SHA-256-verified APK to the Android
+         installer. The user confirms every install. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application
-        android:label="Zebu Desk"
+        android:label="Desk by Zebu"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -34,6 +37,17 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="zebu_high_importance" />
+        <!-- In-app updates: lets the installer read the downloaded APK, and only
+             that folder. Access is granted per intent by AppUpdateChannel. -->
+        <provider
+            android:name=".update.AppUpdateFileProvider"
+            android:authorities="${applicationId}.appupdate.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/app_update_paths" />
+        </provider>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

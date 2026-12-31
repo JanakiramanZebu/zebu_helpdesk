@@ -52,7 +52,7 @@ class Assets {
   static const myntLogo = 'assets/brand/mynt_logo.svg';
   static const zebuLogo = 'assets/brand/zebu_logo.svg';
 
-  /// The Zebu Desk app icon (same art as the launcher icon,
+  /// The Desk by Zebu app icon (same art as the launcher icon,
   /// assets/icon/app_icon.png), shown on splash via `SvgPicture.string`.
   /// Kept inline in Dart rather than as an asset file so changes to it can
   /// ship as a Shorebird patch (patches carry Dart code, not assets).

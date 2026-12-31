@@ -17,7 +17,7 @@ class ZebuHelpdeskApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeModeProvider);
     return MaterialApp.router(
-      title: 'Zebu Desk',
+      title: 'Desk by Zebu',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
@@ -37,8 +37,8 @@ class ZebuHelpdeskApp extends ConsumerWidget {
             data: Glass.tint(base),
             child: Glass.canvas(
               brightness: base.brightness,
-              // Watches Strapi for a newer native build and raises the update
-              // sheet over everything. Renders nothing of its own.
+              // Watches for a newer native build and raises the update UI
+              // over everything.
               child: UpdateGate(
                 // App-wide offline strip floating above every screen.
                 child: OfflineBanner(child: child ?? const SizedBox.shrink()),

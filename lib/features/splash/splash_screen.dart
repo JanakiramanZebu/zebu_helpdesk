@@ -65,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: 26),
               AppText.custmText(
                 context,
-                'Zebu Desk',
+                'Desk by Zebu',
                 fs: 24,
                 fw: 2,
                 letterSpacing: -0.4,

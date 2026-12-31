@@ -7,9 +7,13 @@ import '../../core/router/routes.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_controller.dart';
+import '../../core/update/app_update_controller.dart';
+import '../../core/update/update_gate.dart';
+import '../../core/update/update_service.dart';
 import '../../models/me.dart';
 import '../../providers.dart';
 import '../../widgets/app_dialog.dart';
+import '../../widgets/app_snack.dart';
 import '../../widgets/states.dart';
 import '../../widgets/status_chip.dart';
 import '../../widgets/svg_icon.dart';
@@ -169,9 +173,15 @@ class MoreScreen extends ConsumerWidget {
             ],
           ),
 
+          // --- About --------------------------------------------------------
+          // iOS can't install an update itself, so it has nothing to offer.
+          if (updatesInApp)
+            const _Section(title: 'About', children: [_UpdateTile()]),
+
           // --- Sign out -----------------------------------------------------
+          // Same gap above as between the sections (see [_Section]).
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+            padding: const EdgeInsets.fromLTRB(12, 18, 12, 0),
             child: OutlinedButton.icon(
               onPressed: () => _confirmSignOut(context, ref),
               icon: const Icon(Icons.logout, size: 18),
@@ -423,19 +433,25 @@ class _Section extends StatelessWidget {
 /// and a trailing chevron. The badge tint derives from [color].
 class _MenuTile extends StatelessWidget {
   const _MenuTile({
-    required this.icon,
+    this.icon,
+    this.iconData,
     required this.color,
     required this.label,
     required this.onTap,
     this.badge,
-  });
+    this.detail,
+  }) : assert((icon == null) != (iconData == null));
 
-  /// Path to a bundled SVG glyph (see [Assets]).
-  final String icon;
+  /// Path to a bundled SVG glyph (see [Assets]), or [iconData] instead.
+  final String? icon;
+  final IconData? iconData;
   final Color color;
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final int? badge;
+
+  /// Muted text before the chevron.
+  final String? detail;
 
   @override
   Widget build(BuildContext context) {
@@ -454,7 +470,9 @@ class _MenuTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               alignment: Alignment.center,
-              child: SvgIcon(icon, size: 20, color: color),
+              child: icon != null
+                  ? SvgIcon(icon!, size: 20, color: color)
+                  : Icon(iconData, size: 20, color: color),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -476,10 +494,63 @@ class _MenuTile extends StatelessWidget {
               ),
               const SizedBox(width: 8),
             ],
+            if (detail != null) ...[
+              AppText.paraText(context, detail!),
+              const SizedBox(width: 4),
+            ],
             Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "Check for updates", with the installed version. What it finds is shown by
+/// `UpdateGate`; only "nothing" and "couldn't tell" are said here.
+class _UpdateTile extends ConsumerStatefulWidget {
+  const _UpdateTile();
+
+  @override
+  ConsumerState<_UpdateTile> createState() => _UpdateTileState();
+}
+
+class _UpdateTileState extends ConsumerState<_UpdateTile> {
+  bool _checking = false;
+
+  Future<void> _check() async {
+    setState(() => _checking = true);
+    final result = await ref
+        .read(appUpdateControllerProvider.notifier)
+        .checkNow();
+    if (!mounted) return;
+    setState(() => _checking = false);
+    switch (result) {
+      case ManualCheckResult.upToDate:
+        AppSnack.success(context, 'You have the latest version');
+      case ManualCheckResult.unavailable:
+        AppSnack.info(context, 'No update information available right now');
+      case ManualCheckResult.failed:
+        AppSnack.error(context, 'Could not check for updates. Try again.');
+      case ManualCheckResult.updateShown:
+      case ManualCheckResult.busy:
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final version = ref.watch(packageInfoProvider).value?.version;
+    return _MenuTile(
+      iconData: Icons.system_update_alt_rounded,
+      color: AppTheme.brand,
+      label: 'Check for updates',
+      detail: _checking
+          ? 'Checking…'
+          : version == null
+          ? null
+          : 'v$version',
+      onTap: _checking ? null : _check,
     );
   }
 }

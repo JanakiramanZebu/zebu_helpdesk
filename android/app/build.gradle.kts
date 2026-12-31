@@ -81,6 +81,8 @@ android {
 dependencies {
     // Backports java.time etc. for flutter_local_notifications below minSdk 26.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // FileProvider for the in-app updater (update/AppUpdateChannel.kt).
+    implementation("androidx.core:core-ktx:1.13.1")
 }
 
 flutter {

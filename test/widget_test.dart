@@ -9,6 +9,6 @@ void main() {
     await tester.pump();
 
     // The splash shows the app name while the session bootstraps.
-    expect(find.text('Zebu Desk'), findsOneWidget);
+    expect(find.text('Desk by Zebu'), findsOneWidget);
   });
 }

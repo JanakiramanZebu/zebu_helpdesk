@@ -77,7 +77,16 @@ class AppConfig {
     defaultValue: '',
   );
 
-  /// Where "Update now" sends staff to fetch a fresh APK — our own server.
+  /// Server hosting our Android APKs (the call-tracker console's "App updates"
+  /// page publishes them). Only its public, token-less endpoints are used; see
+  /// docs/IN_APP_UPDATES.md.
+  static const String releaseServerUrl = String.fromEnvironment(
+    'ZEBU_RELEASE_SERVER_URL',
+    defaultValue: 'https://caller.mynt.in',
+  );
+
+  /// Where "Update now" sends iOS staff. Android updates inside the app, from
+  /// [releaseServerUrl].
   /// The CMS entry can override this per release with a `url` key.
   static const String downloadPageUrl = String.fromEnvironment(
     'ZEBU_DOWNLOAD_URL',

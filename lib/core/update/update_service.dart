@@ -33,14 +33,17 @@ final _updateDioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
-/// Resolves to the pending update, or null when the app is current.
+/// The CMS entry when it names a version newer than this build, else null.
+///
+/// iOS prompts from it directly ([updateCheckProvider]). Android gets its APKs
+/// from the release server and takes only the `mandate` flag from here.
 ///
 /// **Fails open.** A CMS outage, an unpopulated field, a malformed entry or any
 /// network error all resolve to null. An update prompt is an inconvenience;
 /// locking staff out of the helpdesk because a CMS is unreachable is not an
 /// acceptable failure mode — so anything we cannot positively confirm is
 /// treated as "no update".
-final updateCheckProvider = FutureProvider<UpdateInfo?>((ref) async {
+final cmsVersionProvider = FutureProvider<UpdateInfo?>((ref) async {
   if (AppConfig.updateUrl.isEmpty) return null;
 
   final String currentVersion;
@@ -71,12 +74,6 @@ final updateCheckProvider = FutureProvider<UpdateInfo?>((ref) async {
 
     if (!UpdateInfo.isNewer(latest.version, currentVersion)) return null;
 
-    // Without somewhere to send them, the sheet's only button is a dead end.
-    if (latest.downloadUrl.isEmpty) {
-      debugPrint('[update] ${latest.version} available but no download URL set');
-      return null;
-    }
-
     debugPrint(
       '[update] $currentVersion -> ${latest.version} (force=${latest.force})',
     );
@@ -85,4 +82,15 @@ final updateCheckProvider = FutureProvider<UpdateInfo?>((ref) async {
     debugPrint('[update] check failed, treating as up to date: $e');
     return null;
   }
+});
+
+/// The update to prompt for from the CMS alone (iOS), or null.
+final updateCheckProvider = FutureProvider<UpdateInfo?>((ref) async {
+  final latest = await ref.watch(cmsVersionProvider.future);
+  // Without somewhere to send them, the sheet's only button is a dead end.
+  if (latest != null && latest.downloadUrl.isEmpty) {
+    debugPrint('[update] ${latest.version} available but no download URL set');
+    return null;
+  }
+  return latest;
 });
